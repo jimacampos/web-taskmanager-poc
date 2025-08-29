@@ -1,0 +1,50 @@
+@model MyTasks.MVC.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Delete Task";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Delete Task</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <h5>Are you sure you want to delete this task?</h5>
+                    <p>This action cannot be undone.</p>
+                </div>
+                
+                <dl class="row">
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+                    
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+                    }
+                    
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.State)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.State)</dd>
+                    
+                    @if (Model.DueDate.HasValue)
+                    {
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DueDate)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.DueDate)</dd>
+                    }
+                    
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CreatedDate)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.CreatedDate)</dd>
+                </dl>
+                
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

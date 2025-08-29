@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to MyTasks</h1>
+    <p class="lead">Organize your tasks and stay productive!</p>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">📝 Create Tasks</h5>
+                <p class="card-text">Add new tasks with names, descriptions, and due dates to keep track of your work.</p>
+                <a asp-controller="Tasks" asp-action="Create" class="btn btn-primary">Create Task</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">📋 View All Tasks</h5>
+                <p class="card-text">See all your tasks in one place, organized by status and priority.</p>
+                <a asp-controller="Tasks" asp-action="Index" class="btn btn-success">View Tasks</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">⚡ Manage Status</h5>
+                <p class="card-text">Update task status from New to In Progress, Blocked, or Completed.</p>
+                <a asp-controller="Tasks" asp-action="Index" class="btn btn-info">Manage Tasks</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="alert alert-info">
+            <h5>🚀 Getting Started</h5>
+            <p>Your tasks are stored in memory for now. Here's what you can do:</p>
+            <ul class="mb-0">
+                <li><strong>Create:</strong> Add new tasks with optional due dates</li>
+                <li><strong>Update:</strong> Modify task details and change status</li>
+                <li><strong>View:</strong> See task details and track progress</li>
+                <li><strong>Delete:</strong> Remove completed or unwanted tasks</li>
+            </ul>
+        </div>
+    </div>
+</div>
