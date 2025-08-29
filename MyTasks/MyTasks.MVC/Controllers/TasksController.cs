@@ -14,16 +14,16 @@ namespace MyTasks.MVC.Controllers
         }
 
         // GET: Tasks
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            var tasks = _taskService.GetAllTasks();
+            var tasks = await _taskService.GetAllTasksAsync();
             return View(tasks);
         }
 
         // GET: Tasks/Details/5
-        public IActionResult Details(int id)
+        public async Task<IActionResult> Details(int id)
         {
-            var task = _taskService.GetTaskById(id);
+            var task = await _taskService.GetTaskByIdAsync(id);
             if (task == null)
             {
                 return NotFound();
@@ -40,20 +40,20 @@ namespace MyTasks.MVC.Controllers
         // POST: Tasks/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(TaskItem task)
+        public async Task<IActionResult> Create(TaskItem task)
         {
             if (ModelState.IsValid)
             {
-                _taskService.AddTask(task);
+                await _taskService.AddTaskAsync(task);
                 return RedirectToAction(nameof(Index));
             }
             return View(task);
         }
 
         // GET: Tasks/Edit/5
-        public IActionResult Edit(int id)
+        public async Task<IActionResult> Edit(int id)
         {
-            var task = _taskService.GetTaskById(id);
+            var task = await _taskService.GetTaskByIdAsync(id);
             if (task == null)
             {
                 return NotFound();
@@ -64,7 +64,7 @@ namespace MyTasks.MVC.Controllers
         // POST: Tasks/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, TaskItem task)
+        public async Task<IActionResult> Edit(int id, TaskItem task)
         {
             if (id != task.Id)
             {
@@ -73,16 +73,16 @@ namespace MyTasks.MVC.Controllers
 
             if (ModelState.IsValid)
             {
-                _taskService.UpdateTask(task);
+                await _taskService.UpdateTaskAsync(task);
                 return RedirectToAction(nameof(Index));
             }
             return View(task);
         }
 
         // GET: Tasks/Delete/5
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var task = _taskService.GetTaskById(id);
+            var task = await _taskService.GetTaskByIdAsync(id);
             if (task == null)
             {
                 return NotFound();
@@ -93,9 +93,9 @@ namespace MyTasks.MVC.Controllers
         // POST: Tasks/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public IActionResult DeleteConfirmed(int id)
+        public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            _taskService.DeleteTask(id);
+            await _taskService.DeleteTaskAsync(id);
             return RedirectToAction(nameof(Index));
         }
     }
